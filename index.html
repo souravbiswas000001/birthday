@@ -22,7 +22,8 @@
         align-items: center;
         min-height: 100vh;
         text-align: center;
-        overflow: hidden;
+        overflow-x: hidden;
+        padding: 30px 0;
     }
 
     @keyframes gradientShift {
@@ -70,8 +71,8 @@
         padding: 40px 35px;
         border-radius: 24px;
         box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-        width: 380px;
-        max-width: 90vw;
+        width: 480px;
+        max-width: 92vw;
         position: relative;
         z-index: 1;
         backdrop-filter: blur(10px);
@@ -143,14 +144,6 @@
         display: none;
     }
 
-    #message {
-        margin-top: 25px;
-        font-size: 22px;
-        color: #ff4d6d;
-        font-weight: bold;
-        animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    }
-
     @keyframes popIn {
         0% { transform: scale(0); opacity: 0; }
         100% { transform: scale(1); opacity: 1; }
@@ -183,6 +176,112 @@
         font-style: italic;
         min-height: 20px;
     }
+
+    /* Intro text */
+    .intro-text {
+        font-size: 16px;
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 10px;
+    }
+
+    /* Letter section with animated quotes */
+    .letter-section {
+        margin: 20px 0;
+        padding: 20px 15px;
+        background: linear-gradient(135deg, rgba(255, 77, 109, 0.05), rgba(251, 194, 235, 0.15));
+        border-radius: 16px;
+        border-left: 4px solid #ff4d6d;
+    }
+
+    .letter-line {
+        font-size: 15px;
+        color: #666;
+        line-height: 1.7;
+        margin-bottom: 14px;
+        font-style: italic;
+        opacity: 0;
+        transform: translateY(15px);
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .letter-line:last-child {
+        margin-bottom: 0;
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Scrolling memories strip */
+    .memories-strip {
+        margin: 20px -35px;
+        overflow: hidden;
+        padding: 12px 0;
+        background: linear-gradient(90deg, rgba(255,77,109,0.08), rgba(251,194,235,0.15), rgba(255,77,109,0.08));
+    }
+
+    .memories-track {
+        display: flex;
+        gap: 40px;
+        white-space: nowrap;
+        animation: scrollMemories 25s linear infinite;
+        width: max-content;
+    }
+
+    .memory-item {
+        font-size: 14px;
+        color: #ff4d6d;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        flex-shrink: 0;
+    }
+
+    @keyframes scrollMemories {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    /* Closing text */
+    .closing-text {
+        font-size: 15px;
+        color: #666;
+        line-height: 1.8;
+        margin: 18px 0 5px 0;
+        font-weight: 500;
+    }
+
+    /* Updated h2 */
+    h2 {
+        color: #ff4d6d;
+        margin-top: 18px;
+        font-size: 20px;
+    }
+
+    /* Success message redesign */
+    #message {
+        margin-top: 25px;
+        animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .success-title {
+        font-size: 24px;
+        color: #ff4d6d;
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+
+    .success-body {
+        font-size: 15px;
+        color: #666;
+        line-height: 1.8;
+        padding: 15px;
+        background: linear-gradient(135deg, rgba(255,77,109,0.06), rgba(251,194,235,0.12));
+        border-radius: 12px;
+    }
 </style>
 </head>
 
@@ -192,24 +291,80 @@
 
 <div class="container">
     <h1>Happy Birthday Aditi 🎂❤️</h1>
-    <p>
+    <p class="intro-text">
         My dearest Aditi,<br><br>
-        You make my world brighter every single day.
-        I am so lucky to have you in my life.
-        Today is all about you, my love 💖
+        10 years. A whole decade passed, and yet the moment I saw you again,
+        it felt like not a single day had gone by. My heart still skipped the same beat,
+        my hands still trembled the same way, and everything I thought I had moved on from
+        came rushing back in an instant. 💖
     </p>
 
-    <h2>Do you love me? 😜</h2>
+    <div class="letter-section">
+        <p class="letter-line" style="animation-delay: 0.3s">
+            "Every love song I heard in these 10 years… I heard your name in every single one."
+        </p>
+        <p class="letter-line" style="animation-delay: 0.8s">
+            "I tried to forget you, Aditi. But how do you forget someone who gave meaning to the word love?"
+        </p>
+        <p class="letter-line" style="animation-delay: 1.3s">
+            "There were nights I stared at the ceiling, wondering if somewhere out there, you were thinking of me too."
+        </p>
+        <p class="letter-line" style="animation-delay: 1.8s">
+            "People asked me why I never loved anyone else the same way. I could never explain that you took a part of me with you — the part that knew how to love."
+        </p>
+        <p class="letter-line" style="animation-delay: 2.3s">
+            "10 years of silence, but my heart never stopped whispering your name."
+        </p>
+        <p class="letter-line" style="animation-delay: 2.8s">
+            "Meeting you again wasn't luck. It was the universe finally answering a prayer I never stopped praying."
+        </p>
+    </div>
+
+    <div class="memories-strip" id="memoriesStrip">
+        <div class="memories-track">
+            <span class="memory-item">I never stopped caring 💗</span>
+            <span class="memory-item">10 years, still you 🥀</span>
+            <span class="memory-item">My heart always knew ✨</span>
+            <span class="memory-item">You were always the one 💫</span>
+            <span class="memory-item">Every sunset reminded me of you 🌅</span>
+            <span class="memory-item">Some feelings never fade 💕</span>
+            <span class="memory-item">My forever what-if 🦋</span>
+            <span class="memory-item">You still make my heart race 💓</span>
+            <!-- duplicate for seamless scroll -->
+            <span class="memory-item">I never stopped caring 💗</span>
+            <span class="memory-item">10 years, still you 🥀</span>
+            <span class="memory-item">My heart always knew ✨</span>
+            <span class="memory-item">You were always the one 💫</span>
+            <span class="memory-item">Every sunset reminded me of you 🌅</span>
+            <span class="memory-item">Some feelings never fade 💕</span>
+            <span class="memory-item">My forever what-if 🦋</span>
+            <span class="memory-item">You still make my heart race 💓</span>
+        </div>
+    </div>
+
+    <p class="closing-text">
+        Aditi, you were never just someone I loved.<br>
+        You were the reason I understood what love even means.<br>
+        Happy Birthday to the girl who still owns my heart. 🥹💝
+    </p>
+
+    <h2>Do you still feel something for me? 🥺</h2>
 
     <div class="buttons">
-        <button id="yesBtn">Yes ❤️</button>
+        <button id="yesBtn">Yes, I still feel it ❤️</button>
         <button id="noBtn">No 😏</button>
     </div>
 
     <div id="escapeCounter"></div>
 
     <div id="message" class="hidden">
-        Yayyyyy!!! I love you moreeeeee Aditi ❤️🥰
+        <div class="success-title">You just made the happiest man alive 🥹❤️</div>
+        <div class="success-body">
+            10 years I waited, Aditi. 10 years of wondering "what if."<br>
+            And now, hearing you say yes... every second of that wait was worth it.<br><br>
+            You are my past, my present, and everything I hope for in my future. 💕<br>
+            I promise this time, I won't let you go. Never again. 🤞💝
+        </div>
     </div>
 </div>
 
@@ -225,15 +380,15 @@
 
     const noMessages = [
         "No 😏",
-        "Haha, try again! 😜",
-        "Too slow! 😂",
-        "Can't catch me! 🏃",
-        "Nope! 💨",
-        "Nice try! 😎",
-        "Almost! 🤏",
-        "Not today! 🙃",
-        "Keep trying! 😆",
-        "Just click Yes! 💕"
+        "Really? After 10 years? 🥺",
+        "My heart just cracked a little 💔",
+        "I waited a decade, Aditi... 😢",
+        "You're breaking my heart! 💗",
+        "Please reconsider? 🥹",
+        "I never forgot you... 😞",
+        "Don't do this to me! 😭",
+        "My heart says you feel it too 💕",
+        "Just say yes already! 🥺❤️"
     ];
 
     // --- Floating hearts background ---
@@ -292,13 +447,13 @@
 
         // Update escape counter
         if (escapeCount === 1) {
-            escapeCounter.textContent = "The No button escaped 1 time... maybe just click Yes? 😉";
+            escapeCounter.textContent = "You dodged once... but my feelings won't dodge away 🥺";
         } else if (escapeCount < 5) {
-            escapeCounter.textContent = "The No button escaped " + escapeCount + " times... 🤔";
+            escapeCounter.textContent = "You ran away " + escapeCount + " times... just like 10 years ago 💔";
         } else if (escapeCount < 10) {
-            escapeCounter.textContent = "It escaped " + escapeCount + " times! Just give up and click Yes! 😂";
+            escapeCounter.textContent = escapeCount + " times! I chased you for 10 years, I can chase this button forever 😭❤️";
         } else {
-            escapeCounter.textContent = escapeCount + " escapes!? You're really persistent! 😅💀";
+            escapeCounter.textContent = escapeCount + " times!? I've waited 3,650 days... what's a few more clicks? 🥹💕";
         }
     }
 
