@@ -6,67 +6,137 @@
 <title>Happy Birthday Aditi ❤️</title>
 
 <style>
-    body {
+    * {
         margin: 0;
         padding: 0;
-        font-family: 'Arial', sans-serif;
-        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+        background-size: 400% 400%;
+        animation: gradientShift 8s ease infinite;
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 100vh;
+        min-height: 100vh;
         text-align: center;
         overflow: hidden;
     }
 
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Floating hearts background */
+    .floating-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+    }
+
+    .floating-heart {
+        position: absolute;
+        bottom: -50px;
+        font-size: 20px;
+        animation: floatUp linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) rotate(0deg) scale(1);
+            opacity: 0.6;
+        }
+        50% {
+            opacity: 0.8;
+        }
+        100% {
+            transform: translateY(-110vh) rotate(360deg) scale(0.5);
+            opacity: 0;
+        }
+    }
+
     .container {
-        background: white;
-        padding: 40px;
-        border-radius: 20px;
-        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-        width: 350px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px 35px;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        width: 380px;
+        max-width: 90vw;
         position: relative;
+        z-index: 1;
+        backdrop-filter: blur(10px);
     }
 
     h1 {
         color: #ff4d6d;
+        font-size: 26px;
+        margin-bottom: 15px;
     }
 
     p {
-        font-size: 18px;
-        color: #333;
+        font-size: 17px;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    h2 {
+        color: #ff4d6d;
+        margin-top: 20px;
+        font-size: 22px;
     }
 
     .buttons {
-        margin-top: 30px;
-        position: relative;
-        height: 100px;
+        margin-top: 25px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        min-height: 60px;
+        align-items: center;
     }
 
     button {
-        padding: 12px 25px;
+        padding: 12px 28px;
         font-size: 16px;
         border: none;
         border-radius: 25px;
         cursor: pointer;
-        transition: 0.3s;
-        position: absolute;
+        font-weight: 600;
+        letter-spacing: 0.5px;
     }
 
     #yesBtn {
-        background-color: #ff4d6d;
+        background: linear-gradient(135deg, #ff4d6d, #ff6b8a);
         color: white;
-        left: 40px;
+        box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     #yesBtn:hover {
-        background-color: #e60039;
+        transform: scale(1.05);
+        box-shadow: 0 6px 25px rgba(255, 77, 109, 0.6);
     }
 
     #noBtn {
-        background-color: #999;
+        background-color: #bbb;
         color: white;
-        right: 40px;
+        position: fixed;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        z-index: 100;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    #noBtn.flying {
+        position: fixed;
     }
 
     .hidden {
@@ -74,22 +144,58 @@
     }
 
     #message {
-        margin-top: 20px;
-        font-size: 20px;
+        margin-top: 25px;
+        font-size: 22px;
         color: #ff4d6d;
         font-weight: bold;
+        animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @keyframes popIn {
+        0% { transform: scale(0); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Celebration confetti */
+    .confetti-piece {
+        position: fixed;
+        z-index: 200;
+        pointer-events: none;
+        animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+        0% {
+            opacity: 1;
+            transform: translateY(0) rotate(0deg);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(100vh) rotate(720deg);
+        }
+    }
+
+    /* Escape counter */
+    #escapeCounter {
+        margin-top: 12px;
+        font-size: 14px;
+        color: #999;
+        font-style: italic;
+        min-height: 20px;
     }
 </style>
 </head>
 
 <body>
 
+<div class="floating-hearts" id="floatingHearts"></div>
+
 <div class="container">
     <h1>Happy Birthday Aditi 🎂❤️</h1>
     <p>
         My dearest Aditi,<br><br>
-        You make my world brighter every single day.  
-        I am so lucky to have you in my life.  
+        You make my world brighter every single day.
+        I am so lucky to have you in my life.
         Today is all about you, my love 💖
     </p>
 
@@ -100,6 +206,8 @@
         <button id="noBtn">No 😏</button>
     </div>
 
+    <div id="escapeCounter"></div>
+
     <div id="message" class="hidden">
         Yayyyyy!!! I love you moreeeeee Aditi ❤️🥰
     </div>
@@ -109,21 +217,152 @@
     const noBtn = document.getElementById("noBtn");
     const yesBtn = document.getElementById("yesBtn");
     const message = document.getElementById("message");
+    const escapeCounter = document.getElementById("escapeCounter");
+    const floatingHearts = document.getElementById("floatingHearts");
 
-    noBtn.addEventListener("mouseover", function() {
-        const container = document.querySelector(".container");
-        const maxX = container.clientWidth - noBtn.clientWidth;
-        const maxY = container.clientHeight - noBtn.clientHeight;
+    let escapeCount = 0;
+    let yesScale = 1;
 
-        const randomX = Math.floor(Math.random() * maxX);
-        const randomY = Math.floor(Math.random() * maxY);
+    const noMessages = [
+        "No 😏",
+        "Haha, try again! 😜",
+        "Too slow! 😂",
+        "Can't catch me! 🏃",
+        "Nope! 💨",
+        "Nice try! 😎",
+        "Almost! 🤏",
+        "Not today! 🙃",
+        "Keep trying! 😆",
+        "Just click Yes! 💕"
+    ];
 
-        noBtn.style.left = randomX + "px";
-        noBtn.style.top = randomY + "px";
+    // --- Floating hearts background ---
+    function createFloatingHeart() {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        const hearts = ["💖", "💕", "💗", "✨", "🌸", "💝"];
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (12 + Math.random() * 20) + "px";
+        const duration = 6 + Math.random() * 8;
+        heart.style.animationDuration = duration + "s";
+        heart.style.animationDelay = Math.random() * 2 + "s";
+        floatingHearts.appendChild(heart);
+        setTimeout(() => heart.remove(), (duration + 2) * 1000);
+    }
+
+    // Spawn hearts periodically
+    setInterval(createFloatingHeart, 800);
+    // Initial batch
+    for (let i = 0; i < 8; i++) {
+        setTimeout(createFloatingHeart, i * 200);
+    }
+
+    // --- No button fly-away logic ---
+    function flyAway() {
+        escapeCount++;
+        const padding = 20;
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+        const maxX = window.innerWidth - btnWidth - padding;
+        const maxY = window.innerHeight - btnHeight - padding;
+
+        let newX, newY;
+        const currentX = noBtn.getBoundingClientRect().left;
+        const currentY = noBtn.getBoundingClientRect().top;
+
+        // Ensure the button moves at least 150px away from its current position
+        do {
+            newX = padding + Math.floor(Math.random() * (maxX - padding));
+            newY = padding + Math.floor(Math.random() * (maxY - padding));
+        } while (
+            Math.abs(newX - currentX) < 150 &&
+            Math.abs(newY - currentY) < 150
+        );
+
+        noBtn.style.left = newX + "px";
+        noBtn.style.top = newY + "px";
+
+        // Change button text with funny messages
+        noBtn.textContent = noMessages[Math.min(escapeCount - 1, noMessages.length - 1)];
+
+        // Grow the Yes button each time No escapes
+        yesScale += 0.08;
+        yesBtn.style.transform = "scale(" + yesScale + ")";
+
+        // Update escape counter
+        if (escapeCount === 1) {
+            escapeCounter.textContent = "The No button escaped 1 time... maybe just click Yes? 😉";
+        } else if (escapeCount < 5) {
+            escapeCounter.textContent = "The No button escaped " + escapeCount + " times... 🤔";
+        } else if (escapeCount < 10) {
+            escapeCounter.textContent = "It escaped " + escapeCount + " times! Just give up and click Yes! 😂";
+        } else {
+            escapeCounter.textContent = escapeCount + " escapes!? You're really persistent! 😅💀";
+        }
+    }
+
+    // Position the No button initially at a fixed spot
+    function initNoBtn() {
+        const rect = noBtn.getBoundingClientRect();
+        noBtn.style.left = rect.left + "px";
+        noBtn.style.top = rect.top + "px";
+    }
+
+    // Delay initialization so the layout is settled
+    requestAnimationFrame(() => {
+        requestAnimationFrame(initNoBtn);
     });
+
+    // Support both mouse and touch
+    noBtn.addEventListener("mouseover", flyAway);
+    noBtn.addEventListener("touchstart", function(e) {
+        e.preventDefault();
+        flyAway();
+    });
+    // Also fly away on click as a fallback
+    noBtn.addEventListener("click", flyAway);
+
+    // --- Yes button: celebration! ---
+    function launchConfetti() {
+        const colors = ["#ff4d6d", "#ffd700", "#ff6b8a", "#7c3aed", "#00d4aa", "#ff9a9e", "#fbc2eb"];
+        const emojis = ["❤️", "🎉", "💖", "🥳", "✨", "🎂", "💕", "🎈"];
+
+        for (let i = 0; i < 60; i++) {
+            setTimeout(() => {
+                const piece = document.createElement("div");
+                piece.className = "confetti-piece";
+                const useEmoji = Math.random() > 0.5;
+
+                if (useEmoji) {
+                    piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    piece.style.fontSize = (16 + Math.random() * 20) + "px";
+                } else {
+                    piece.style.width = (8 + Math.random() * 8) + "px";
+                    piece.style.height = (8 + Math.random() * 8) + "px";
+                    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+                }
+
+                piece.style.left = Math.random() * 100 + "vw";
+                piece.style.top = "-20px";
+                const duration = 2 + Math.random() * 3;
+                piece.style.animationDuration = duration + "s";
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), duration * 1000);
+            }, i * 30);
+        }
+    }
 
     yesBtn.addEventListener("click", function() {
         message.classList.remove("hidden");
+        noBtn.style.display = "none";
+        escapeCounter.textContent = "";
+        yesBtn.style.transform = "scale(1)";
+        launchConfetti();
+
+        // Launch a second wave of confetti
+        setTimeout(launchConfetti, 1500);
     });
 </script>
 
